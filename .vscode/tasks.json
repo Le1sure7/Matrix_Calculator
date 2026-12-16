@@ -1,18 +1,35 @@
 {
     "tasks": [
         {
-            "type": "cppbuild",
-            "label": "C/C++: g++.exe 生成活动文件",
+            "type": "process",
+            "label": "编译矩阵计算器图标",
+            "command": "D:\\GCCrunner\\w64devkit\\bin\\windres.exe",
+            "args": ["resource.rc", "-O", "coff", "-o", "resource.o"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "type": "process",
+            "label": "生成 Matrix Calculator",
+            "dependsOn": "编译矩阵计算器图标",
             "command": "D:\\GCCrunner\\w64devkit\\bin\\g++.exe",
             "args": [
                 "-fdiagnostics-color=always",
-                "-g",
-                "${file}",
+                "-std=c++17",
+                "-O2",
+                "-static",
+                "-s",
+                "Matrix_Calculator.cpp",
+                "resource.o",
+                "-mwindows",
+                "-lgdi32",
                 "-o",
-                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+                "Matrix_Calculator.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"
@@ -20,8 +37,28 @@
             "group": {
                 "kind": "build",
                 "isDefault": true
+            }
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe 生成活动文件",
+            "dependsOn": "编译矩阵计算器图标",
+            "command": "D:\\GCCrunner\\w64devkit\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-std=c++17",
+                "-g",
+                "${file}",
+                "${workspaceFolder}\\resource.o",
+                "-lgdi32",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
             },
-            "detail": "调试器生成的任务。"
+            "problemMatcher": ["$gcc"],
+            "group": "build"
         }
     ],
     "version": "2.0.0"

@@ -2,6 +2,7 @@
 #define MATRIX_CALCULATOR_FRONT_H
 
 #include "Matrix.h"
+#include "resource.h"
 
 #include <windows.h>
 #include <cstdlib>
@@ -12,14 +13,18 @@ class Frontend {
 public:
     static int Run(HINSTANCE instance, int show) {
         Frontend app;
-        WNDCLASSA window_class{};
+        WNDCLASSEXA window_class{};
+        window_class.cbSize = sizeof(window_class);
         window_class.lpfnWndProc = WindowProc;
         window_class.hInstance = instance;
-        window_class.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
+        window_class.hIcon = LoadIconA(instance, MAKEINTRESOURCEA(IDI_MATRIX));
+        window_class.hIconSm = static_cast<HICON>(LoadImageA(
+            instance, MAKEINTRESOURCEA(IDI_MATRIX), IMAGE_ICON,
+            GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_SHARED));
         window_class.hCursor = LoadCursor(nullptr, IDC_ARROW);
         window_class.hbrBackground = GetSysColorBrush(COLOR_BTNFACE);
         window_class.lpszClassName = "MatrixCalculatorWindow";
-        if (!RegisterClassA(&window_class) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
+        if (!RegisterClassExA(&window_class) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS) {
             return EXIT_FAILURE;
         }
 

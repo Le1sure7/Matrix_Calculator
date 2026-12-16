@@ -1,0 +1,3 @@
+#include "resource.h"
+
+IDI_MATRIX ICON "assets/icon.ico"

@@ -8,9 +8,12 @@ To rebuild it with MinGW-w64 and C++17, run these commands from the project dire
 
 ```powershell
 New-Item -ItemType Directory -Path dist -Force
-g++ -std=c++17 -O2 -static -s Matrix_Calculator.cpp -mwindows -lgdi32 -o dist/Matrix_Calculator.exe
+windres resource.rc -O coff -o resource.o
+g++ -std=c++17 -O2 -static -s Matrix_Calculator.cpp resource.o -mwindows -lgdi32 -o dist/Matrix_Calculator.exe
 .\dist\Matrix_Calculator.exe
 ```
+
+The build embeds `assets/icon.ico` in the executable. To change the icon, replace the multi-size ICO and rebuild. The original artwork is in `assets/icon.png`.
 
 Enter one matrix row per line, with elements separated by spaces or commas. Click **Add matrix**, select an operation and its operands, then click **Calculate**. Each result is saved under a new matrix number and can be used in another calculation.
 
